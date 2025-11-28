@@ -1,0 +1,499 @@
+.graph-container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: 80px;
+}
+
+.graph-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #333;
+  position: relative;
+}
+
+.graph-title::before {
+  content: "📊 ";
+}
+
+.graph-subtitle {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.graph-subtitle::before {
+  content: "💖 ";
+  margin-right: 0.5rem;
+}
+
+.emotion-bar-wrapper {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  background: #f0f0f0;
+  gap: 2px;
+}
+@keyframes growBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.graph-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8); /* 반투명 배경 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.emotion-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  font-size: 0.9rem;
+  position: relative;
+  border-radius: 6px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: growBar 1s forwards;
+  min-width: 20px; /* 퍼센트가 작아도 막대 표시 */
+}
+
+.emotion-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+}
+
+.emotion-percent {
+  position: absolute;
+  right: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.ai-comment-card {
+  margin-top: 1rem;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #ffe5b4, #ffd2a6);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  font-style: italic;
+  color: #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* 말풍선 꼬리 */
+.ai-comment-card::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 20px;
+  border-width: 10px 10px 0 0;
+  border-style: solid;
+  border-color: #ffd2a6 transparent transparent transparent;
+  transform: rotate(45deg);
+}
+
+/* AI 이모지 애니메이션 */
+.ai-comment-card::before {
+  content: "🤖";
+  font-size: 1.5rem;
+  animation: bounce 1.2s infinite;
+  margin-right: 8px;
+}
+
+/* 에니메이션 키프레임 */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.date-select-container label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.date-select-container {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.date-select-container .top-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.month-select-box,
+.date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.date-select-container input[type="date"] {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.date-inputs label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bottom-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.month-select-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 8px;
+}
+
+.month-select-box label {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.month-select-box select {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* 퀵 선택 버튼 */
+.quick-select {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.graph-actions {
+  /* margin-top: 12px; */
+  display: flex;
+  justify-content: flex-end; /* 오른쪽 정렬 */
+  gap: 8px; /* 버튼 간 간격 */
+}
+.graph-actions button {
+  all: unset; /* 기존 스타일 완전 제거 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  appearance: none;
+}
+.graph-actions .excel-btn {
+  all: unset; /* 기존 버튼 스타일 모두 제거 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+}
+
+.graph-actions .excel-btn img {
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+.graph-actions button:focus {
+  outline: none;
+}
+
+.graph-actions button img {
+  width: 32px; /* 아이콘 사이즈 */
+  height: 32px;
+  display: block;
+  pointer-events: none; /* 이미지 자체는 이벤트 안 받음 */
+}
+
+@media (max-width: 480px) {
+  .graph-actions {
+    /* margin-top: 10px; */
+    justify-content: flex-end; /* 모바일도 오른쪽 */
+  }
+
+  .graph-actions button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    background-color: none;
+  }
+  .graph-actions button img {
+    width: 30px; /* 아이콘 사이즈 */
+    height: 30px;
+    display: block;
+  }
+}
+
+.quick-select button {
+  padding: 6px 10px;
+  background-color: #f2d6c2;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.date-select-container button {
+  padding: 6px 12px;
+  background-color: #f2d6c2;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.quick-select button:hover {
+  background-color: #e6bca1;
+}
+.loading-dots span {
+  animation: blink 1.4s infinite;
+  opacity: 0;
+  margin: 0 1px;
+  font-weight: bold;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .graph-container {
+    max-width: 95%;
+    padding: 0 10px 40px;
+    margin-bottom: 50px;
+  }
+
+  .emotion-bar-wrapper {
+    flex-wrap: nowrap;
+    height: 28px;
+    gap: 1px;
+  }
+
+  .emotion-segment {
+    display: flex;
+    justify-content: space-between; /* 좌: 아이콘, 우: 퍼센트 */
+    align-items: center;
+    padding: 0 4px; /* 내부 여백 */
+    font-size: 0.7rem; /* 글자 작게 */
+    min-width: 28px; /* 최소 폭 확보 */
+  }
+
+  .emotion-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+  }
+
+  .emotion-percent {
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .ai-comment-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .ai-comment-card::before {
+    font-size: 1.2rem;
+  }
+
+  .date-select-container {
+    display: flex;
+    flex-direction: row; /* 기본: 가로 정렬 */
+    align-items: center; /* 세로 가운데 정렬 */
+    gap: 6px;
+    flex-wrap: wrap; /* 화면 좁으면 자동 줄바꿈 */
+    justify-content: center; /* 가운데 정렬 */
+  }
+
+  .date-select-container label,
+  .date-select-container input,
+  .date-select-container button {
+    flex-shrink: 0; /* 너무 작아지지 않게 방지 */
+  }
+  .quick-select {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .date-select-container button,
+  .quick-select button {
+    width: auto; /* 100% 대신 내용에 맞춤 */
+    max-width: 80px;
+    font-size: 0.7rem;
+  }
+
+  .graph-title {
+    font-size: 1.2rem;
+  }
+
+  .graph-subtitle {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .graph-container {
+    max-width: 95%;
+    padding: 0 10px 40px;
+    margin-bottom: 50px;
+  }
+
+  /* 그래프 막대 */
+  .emotion-bar-wrapper {
+    flex-wrap: wrap; /* 퍼센트 막대가 짤리지 않도록 */
+    height: 28px;
+    gap: 1px;
+  }
+
+  .emotion-segment {
+    font-size: 0.7rem;
+    min-width: 28px;
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+
+  .emotion-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+  }
+
+  .emotion-percent {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* AI 코멘트 카드 */
+  .ai-comment-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .ai-comment-card::before {
+    font-size: 1.2rem;
+  }
+
+  .ai-comment-card::after {
+    left: 10px; /* 꼬리 위치 조정 */
+  }
+
+  /* 날짜 선택 */
+  .date-select-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .date-select-container .top-row,
+  .bottom-row,
+  .month-select-box,
+  .date-inputs,
+  .quick-select {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .date-select-container button,
+  .quick-select button,
+  .month-select-box select,
+  .date-select-container input {
+    width: auto;
+    max-width: 80px;
+    font-size: 0.7rem;
+  }
+
+  /* 그래프 제목/부제목 */
+  .graph-title {
+    font-size: 1.2rem;
+  }
+
+  .graph-subtitle {
+    font-size: 1rem;
+  }
+}
